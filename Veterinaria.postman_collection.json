@@ -1,0 +1,2347 @@
+{
+  "info": {
+    "name": "Sistema de Veterinaria",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "fecha",
+      "value": "2026-12-01"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 · Especies",
+      "item": [
+        {
+          "name": "Listar especies",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/especies",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "especies"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear especie",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/especies",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "especies"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Hurón\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar especie",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/especies/5",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "especies",
+                "5"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Hurón doméstico\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 · Veterinarios",
+      "item": [
+        {
+          "name": "Listar veterinarios",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/veterinarios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "veterinarios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar veterinarios activos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/veterinarios?activos=true",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "veterinarios"
+              ],
+              "query": [
+                {
+                  "key": "activos",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consultar veterinario",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/veterinarios/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "veterinarios",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear veterinario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/veterinarios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "veterinarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCompleto\": \"Ana Torres Díaz\",\n  \"especialidad\": \"Cirugía\",\n  \"telefono\": \"7775554433\",\n  \"correo\": \"ana.torres@veterinaria.mx\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar veterinario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/veterinarios/2",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "veterinarios",
+                "2"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCompleto\": \"Ana Torres Díaz\",\n  \"especialidad\": \"Cirugía y ortopedia\",\n  \"telefono\": \"7775554433\",\n  \"correo\": \"ana.torres@veterinaria.mx\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Desactivar veterinario",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/veterinarios/2",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "veterinarios",
+                "2"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activo\": false\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 · Dueños (HU-REC-01)",
+      "item": [
+        {
+          "name": "Listar dueños",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/duenos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "duenos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar dueño por nombre o teléfono",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/duenos?busqueda=López",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "duenos"
+              ],
+              "query": [
+                {
+                  "key": "busqueda",
+                  "value": "López"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consultar dueño",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/duenos/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "duenos",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear dueño",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/duenos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "duenos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCompleto\": \"Juan Pérez García\",\n  \"telefono\": \"7770001111\",\n  \"correo\": \"juan.perez@correo.com\",\n  \"direccion\": \"Col. Lomas, Temixco\",\n  \"notas\": \"Llamar después de las 5 pm\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar dueño",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/duenos/2",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "duenos",
+                "2"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCompleto\": \"Juan Pérez García\",\n  \"telefono\": \"7770001111\",\n  \"correo\": \"juan.perez@correo.com\",\n  \"direccion\": \"Col. Lomas, Temixco\",\n  \"notas\": \"Prefiere correo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Eliminar dueño sin mascotas",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/duenos/2",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "duenos",
+                "2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar dueño con mascotas (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/duenos/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "duenos",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 · Mascotas (HU-REC-02)",
+      "item": [
+        {
+          "name": "Listar mascotas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/mascotas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "mascotas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar mascota por nombre",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/mascotas?nombre=fir",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "mascotas"
+              ],
+              "query": [
+                {
+                  "key": "nombre",
+                  "value": "fir"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consultar mascota",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/mascotas/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "mascotas",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mascotas de un dueño",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/duenos/1/mascotas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "duenos",
+                "1",
+                "mascotas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear mascota con fecha de nacimiento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/mascotas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "mascotas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Luna\",\n  \"especieId\": 2,\n  \"raza\": \"Siamés\",\n  \"sexo\": \"HEMBRA\",\n  \"fechaNacimiento\": \"2025-03-15\",\n  \"senas\": \"Ojos azules\",\n  \"duenoId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear mascota con edad aproximada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/mascotas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "mascotas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Rocky\",\n  \"especieId\": 1,\n  \"raza\": \"Pitbull\",\n  \"sexo\": \"MACHO\",\n  \"edadAproximadaMeses\": 18,\n  \"duenoId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear mascota con dueño inexistente (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/mascotas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "mascotas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Rocky\",\n  \"especieId\": 1,\n  \"sexo\": \"MACHO\",\n  \"edadAproximadaMeses\": 18,\n  \"duenoId\": 999\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar mascota",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/mascotas/2",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "mascotas",
+                "2"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Luna\",\n  \"especieId\": 2,\n  \"raza\": \"Siamés\",\n  \"sexo\": \"HEMBRA\",\n  \"fechaNacimiento\": \"2025-03-15\",\n  \"senas\": \"Ojos azules, collar rojo\",\n  \"estado\": \"ACTIVA\",\n  \"duenoId\": 1\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 · Citas (HU-REC-03)",
+      "item": [
+        {
+          "name": "Agendar cita",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mascotaId\": 1,\n  \"veterinarioId\": 1,\n  \"inicio\": \"{{fecha}}T10:00:00\",\n  \"duracionMinutos\": 30,\n  \"motivo\": \"Vacuna anual\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Agendar cita traslapada (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mascotaId\": 2,\n  \"veterinarioId\": 1,\n  \"inicio\": \"{{fecha}}T10:15:00\",\n  \"motivo\": \"Revisión\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Agendar con veterinario inactivo (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mascotaId\": 2,\n  \"veterinarioId\": 2,\n  \"inicio\": \"{{fecha}}T12:00:00\",\n  \"motivo\": \"Revisión\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Agendar segunda cita",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mascotaId\": 2,\n  \"veterinarioId\": 1,\n  \"inicio\": \"{{fecha}}T10:30:00\",\n  \"motivo\": \"Revisión general\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Agendar tercera cita",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mascotaId\": 3,\n  \"veterinarioId\": 1,\n  \"inicio\": \"{{fecha}}T11:30:00\",\n  \"motivo\": \"Revisión general\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reprogramar cita",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mascotaId\": 1,\n  \"veterinarioId\": 1,\n  \"inicio\": \"{{fecha}}T09:00:00\",\n  \"duracionMinutos\": 30,\n  \"motivo\": \"Vacuna anual\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Consultar cita",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Agenda del día",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas?fecha={{fecha}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "{{fecha}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Agenda de un veterinario",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas?fecha={{fecha}}&veterinarioId=1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ],
+              "query": [
+                {
+                  "key": "fecha",
+                  "value": "{{fecha}}"
+                },
+                {
+                  "key": "veterinarioId",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Citas por estado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas?estado=PROGRAMADA",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "PROGRAMADA"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Citas con estado inválido (400)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas?estado=VOLANDO",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "VOLANDO"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancelar cita",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/2/estado",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "2",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"CANCELADA\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Marcar que no asistió",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/3/estado",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "3",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"NO_ASISTIO\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cancelar una cita ya cancelada (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/2/estado",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "2",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"CANCELADA\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 · Insumos y lotes (HU-ADM-04)",
+      "item": [
+        {
+          "name": "Listar insumos con existencia",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/insumos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "insumos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consultar insumo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/insumos/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "insumos",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear insumo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/insumos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "insumos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Vacuna triple felina\",\n  \"unidad\": \"dosis\",\n  \"cobrable\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear insumo cobrable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/insumos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "insumos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Jeringa 3 ml\",\n  \"unidad\": \"pieza\",\n  \"cobrable\": true,\n  \"precioUnitario\": 8.5\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar insumo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/insumos/4",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "insumos",
+                "4"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Jeringa 3 ml\",\n  \"unidad\": \"pieza\",\n  \"cobrable\": true,\n  \"precioUnitario\": 9.0\n}"
+            }
+          }
+        },
+        {
+          "name": "Desactivar insumo",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/insumos/4",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "insumos",
+                "4"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activo\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Lotes de un insumo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/insumos/1/lotes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "insumos",
+                "1",
+                "lotes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Registrar lote",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/insumos/3/lotes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "insumos",
+                "3",
+                "lotes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"TF-2026-01\",\n  \"cantidad\": 10,\n  \"fechaIngreso\": \"2026-11-27\",\n  \"fechaCaducidad\": \"2027-06-30\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Registrar lote caducado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/insumos/3/lotes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "insumos",
+                "3",
+                "lotes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"TF-2025-09\",\n  \"cantidad\": 5,\n  \"fechaIngreso\": \"2025-01-10\",\n  \"fechaCaducidad\": \"2025-09-30\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Registrar lote repetido (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/insumos/3/lotes",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "insumos",
+                "3",
+                "lotes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"TF-2026-01\",\n  \"cantidad\": 10,\n  \"fechaCaducidad\": \"2027-06-30\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 · Catálogo de atenciones (HU-ADM-03)",
+      "item": [
+        {
+          "name": "Listar atenciones",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/atenciones",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "atenciones"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atenciones activas para gato",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/atenciones?activas=true&especieId=2",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "atenciones"
+              ],
+              "query": [
+                {
+                  "key": "activas",
+                  "value": "true"
+                },
+                {
+                  "key": "especieId",
+                  "value": "2"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consultar atención",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/atenciones/2",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "atenciones",
+                "2"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear atención",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/atenciones",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "atenciones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Desparasitación\",\n  \"tipo\": \"PROCEDIMIENTO\",\n  \"precioBase\": 180,\n  \"duracionMinutos\": 15,\n  \"especiesIds\": [\n    1,\n    2\n  ],\n  \"edadMinimaDias\": 30,\n  \"intervaloDias\": 90\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear atención que exige insumo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/atenciones",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "atenciones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Triple felina\",\n  \"tipo\": \"VACUNA\",\n  \"precioBase\": 300,\n  \"duracionMinutos\": 15,\n  \"especiesIds\": [\n    2\n  ],\n  \"edadMinimaDias\": 60,\n  \"intervaloDias\": 365,\n  \"insumoRequeridoId\": 3,\n  \"cantidadInsumo\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar atención",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/atenciones/3",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "atenciones",
+                "3"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Desparasitación\",\n  \"tipo\": \"PROCEDIMIENTO\",\n  \"precioBase\": 200,\n  \"duracionMinutos\": 15,\n  \"especiesIds\": [\n    1,\n    2\n  ],\n  \"edadMinimaDias\": 30,\n  \"intervaloDias\": 90\n}"
+            }
+          }
+        },
+        {
+          "name": "Desactivar atención",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/atenciones/3",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "atenciones",
+                "3"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activo\": false\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8 · Atención del veterinario (HU-VET-01, 02 y 03)",
+      "item": [
+        {
+          "name": "Agendar cita para atender",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mascotaId\": 1,\n  \"veterinarioId\": 1,\n  \"inicio\": \"{{fecha}}T15:00:00\",\n  \"duracionMinutos\": 30,\n  \"motivo\": \"Vacuna anual y revisión\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Iniciar atención",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4/estado",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"EN_ATENCION\"\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-VET-01 Registrar nota clínica",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4/notas",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4",
+                "notas"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pesoKg\": 12.5,\n  \"diagnostico\": \"Paciente sano\",\n  \"indicaciones\": \"Dieta normal\",\n  \"observaciones\": \"Sin alergias conocidas\"\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-VET-02 Aplicar consulta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4/atenciones",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4",
+                "atenciones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"atencionId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-VET-02 Aplicar vacuna (descuenta lote)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4/atenciones",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4",
+                "atenciones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"atencionId\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-VET-02 Repetir vacuna antes del intervalo (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4/atenciones",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4",
+                "atenciones"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"atencionId\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-VET-03 Registrar uso de insumo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4/insumos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4",
+                "insumos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"loteId\": 2,\n  \"cantidad\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "HU-VET-03 Usar lote caducado (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4/insumos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4",
+                "insumos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"loteId\": 4,\n  \"cantidad\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Terminar atención (queda por cobrar)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4/estado",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"POR_COBRAR\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Detalle y cargo de la cita",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9 · Cobro y cierre de cita (HU-REC-04)",
+      "item": [
+        {
+          "name": "Consultar saldo de la cita",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Pago mayor al saldo (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4/pagos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4",
+                "pagos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"monto\": 5000,\n  \"metodo\": \"EFECTIVO\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Pago con tarjeta sin referencia (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4/pagos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4",
+                "pagos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"monto\": 300,\n  \"metodo\": \"TARJETA\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Registrar pago parcial con tarjeta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4/pagos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4",
+                "pagos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"monto\": 300,\n  \"metodo\": \"TARJETA\",\n  \"referencia\": \"AUT-48213\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Registrar pago del saldo (cierra la cita)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4/pagos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4",
+                "pagos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"monto\": 330,\n  \"metodo\": \"EFECTIVO\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Pagar una cita ya cerrada (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4/pagos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4",
+                "pagos"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"monto\": 10,\n  \"metodo\": \"EFECTIVO\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar pagos de la cita",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/4/pagos",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "4",
+                "pagos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cerrar manualmente sin pago (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/citas/1/estado",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "citas",
+                "1",
+                "estado"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"CERRADA\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 · Expediente de la mascota (HU-VET-04)",
+      "item": [
+        {
+          "name": "Consultar expediente",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/mascotas/1/expediente",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "mascotas",
+                "1",
+                "expediente"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Expediente de mascota inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/mascotas/999/expediente",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "mascotas",
+                "999",
+                "expediente"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 · Usuarios del sistema (HU-ADM-01)",
+      "item": [
+        {
+          "name": "Iniciar sesión",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/usuarios/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"admin\",\n  \"contrasena\": \"Admin1234\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Iniciar sesión con contraseña incorrecta (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/usuarios/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"admin\",\n  \"contrasena\": \"incorrecta\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Listar usuarios",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/usuarios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar usuarios por rol",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/usuarios?rol=VETERINARIO",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "rol",
+                  "value": "VETERINARIO"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consultar usuario",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/usuarios/1",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear usuario recepcionista",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/usuarios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCompleto\": \"Ana Ruiz Torres\",\n  \"usuario\": \"aruiz\",\n  \"correo\": \"ana.ruiz@veterinaria.mx\",\n  \"contrasena\": \"Secreta123\",\n  \"rol\": \"RECEPCIONISTA\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear usuario repetido (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/usuarios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCompleto\": \"Ana Ruiz Torres\",\n  \"usuario\": \"aruiz\",\n  \"correo\": \"otro@veterinaria.mx\",\n  \"contrasena\": \"Secreta123\",\n  \"rol\": \"RECEPCIONISTA\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Crear veterinario sin ligar (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/usuarios",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCompleto\": \"Pedro Díaz\",\n  \"usuario\": \"pdiaz\",\n  \"correo\": \"pedro@veterinaria.mx\",\n  \"contrasena\": \"Secreta123\",\n  \"rol\": \"VETERINARIO\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/usuarios/4",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "4"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombreCompleto\": \"Ana Ruiz Torres\",\n  \"usuario\": \"aruiz\",\n  \"correo\": \"ana.ruiz@veterinaria.mx\",\n  \"rol\": \"ADMINISTRADOR\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cambiar contraseña",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/usuarios/4/contrasena",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "4",
+                "contrasena"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"actual\": \"Secreta123\",\n  \"nueva\": \"NuevaClave123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Desactivar usuario",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/usuarios/2",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "2"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activo\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Iniciar sesión con usuario desactivado (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/api/usuarios/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"recepcion\",\n  \"contrasena\": \"Recepcion1234\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
